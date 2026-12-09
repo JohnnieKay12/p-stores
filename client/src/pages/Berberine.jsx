@@ -170,25 +170,30 @@ const handleOrderSubmit = async (e) => {
     );
 
     // Send order notification through EmailJS
-    await emailjs.send(
-      'service_q6jei58',
-      'template_z0p0t4f',
-      {
-        order_reference: data.orderReference,
-        product_name: "Nature's Field Berberine 500mg",
-        package_name: selectedPackage?.name || 'Selected package',
-        quantity: selectedPackage?.quantity || '',
-        price: selectedPackage?.price || 0,
-        full_name: orderData.customerName,
-        customer_email: orderData.customerEmail,
-        phone: orderData.customerPhone,
-        whatsapp: orderData.customerWhatsApp,
-        address: orderData.address,
-        city: orderData.city,
-        state: orderData.state,
-      },
-      'j4rEUd5nIitCcMjN_'
-    );
+    // Send order notification through EmailJS
+    try {
+      await emailjs.send(
+        'service_q6jei58',
+        'template_z0p0t4f',
+        {
+          order_reference: data.orderReference,
+          product_name: "Nature's Field Berberine 500mg",
+          package_name: selectedPackage?.name || 'Selected package',
+          quantity: selectedPackage?.quantity || '',
+          price: selectedPackage?.price || 0,
+          full_name: orderData.customerName,
+          customer_email: orderData.customerEmail,
+          phone: orderData.customerPhone,
+          whatsapp: orderData.customerWhatsApp,
+          address: orderData.address,
+          city: orderData.city,
+          state: orderData.state,
+        },
+        'j4rEUd5nIitCcMjN_'
+      );
+    } catch (emailError) {
+      console.error('Email notification failed:', emailError);
+    }
 
     navigate('/success', {
       state: {

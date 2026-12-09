@@ -19,6 +19,16 @@ const PRODUCTS = {
       family: { name: '4 Pieces', price: 48000, quantity: 4 },
     },
   },
+
+  perfectx: {
+  name: 'PerfectX Joint and Bone Therapy Cream',
+  packages: {
+    single: { name: '1 Tube', price: 15000, quantity: 1 },
+    double: { name: '2 Tubes', price: 25000, quantity: 2 },
+    family: { name: '3 Tubes', price: 35000, quantity: 3 },
+  },
+},
+
 };
 
 const createOrder = async (req, res) => {

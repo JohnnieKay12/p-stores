@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import Berberine from './pages/Berberine';
 import SteeringLock from './pages/SteeringLock';
+import PerfectX from './pages/PerfectX';
 import Order from './pages/Order';
 import Success from './pages/Success';
 import NotFound from './pages/NotFound';
@@ -18,6 +19,7 @@ function App() {
         {/* Product Landing Pages */}
         <Route path="/berberine/" element={<Berberine />} />
         <Route path="/steering-lock/" element={<SteeringLock />} />
+        <Route path="/perfectx/" element={<PerfectX />} />
 
         {/* Order and Confirmation Pages */}
         <Route path="/order/:product" element={<Order />} />
