@@ -15,6 +15,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 
+import emailjs from '@emailjs/browser';
+
 import steeringLock from '../data/steeringLock';
 
 function formatPrice(price) {
@@ -123,6 +125,7 @@ function SteeringLock() {
     }));
   };
 
+  
   const handleOrderSubmit = async (e) => {
     e.preventDefault();
     if (isSubmitting) return;
@@ -144,13 +147,15 @@ function SteeringLock() {
 
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_API_BASE_URL}/api/orders`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(orderData),
-      });
+        `${import.meta.env.VITE_API_BASE_URL}/api/orders`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(orderData),
+        }
+      );
 
       const data = await response.json();
 
@@ -162,27 +167,51 @@ function SteeringLock() {
         (pkg) => pkg.id === selectedPkgId
       );
 
+      // Send order notification through EmailJS
+      await emailjs.send(
+        'service_q6jei58',
+        'template_z0p0t4f',
+        {
+          order_reference: data.orderReference,
+          product_name: steeringLock.name,
+          package_name: selectedPackage?.name || 'Selected package',
+          quantity: selectedPackage?.quantity || '',
+          price: selectedPackage?.price || 0,
+          full_name: orderData.customerName,
+          customer_email: orderData.customerEmail,
+          phone: orderData.customerPhone,
+          whatsapp: orderData.customerWhatsApp,
+          address: orderData.address,
+          city: orderData.city,
+          state: orderData.state,
+        },
+        'j4rEUd5nIitCcMjN_'
+      );
+
       navigate('/success', {
         state: {
           order: {
             orderReference: data.orderReference,
-            customerName: formData.fullName.trim(),
-            customerPhone: formData.phone.trim(),
+            customerName: orderData.customerName,
+            customerPhone: orderData.customerPhone,
             productName: steeringLock.name,
             packageName: selectedPackage?.name || 'Selected package',
             price: selectedPackage?.price || 0,
-            address: formData.address.trim(),
-            city: formData.city.trim(),
-            state: formData.state,
+            address: orderData.address,
+            city: orderData.city,
+            state: orderData.state,
           },
           whatsappUrl: data.whatsappUrl || '',
         },
       });
+
     } catch (error) {
       console.error('Steering Lock order error:', error);
+
       setSubmitError(
         error.message || 'Unable to submit your order. Please try again.'
       );
+
       setIsSubmitting(false);
     }
   };

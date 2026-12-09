@@ -13,6 +13,7 @@ import {
   Droplet,
   XSquare,
 } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 
 import berberine from '../data/berberine';
 
@@ -125,74 +126,97 @@ const familyPkg = berberine.packages.find((p) => p.id === 'family');
   
   
   
-  const handleOrderSubmit = async (e) => {
-    e.preventDefault();
+  
+const handleOrderSubmit = async (e) => {
+  e.preventDefault();
 
-    if (isSubmitting) return;
+  if (isSubmitting) return;
 
-    setIsSubmitting(true);
-    setSubmitError('');
+  setIsSubmitting(true);
+  setSubmitError('');
 
-    const orderData = {
-      product: 'berberine',
-      packageId: selectedPkgId,
-      customerName: formData.fullName.trim(),
-      customerEmail: formData.email.trim(),
-      customerPhone: formData.phone.trim(),
-      customerWhatsApp: formData.whatsapp.trim(),
-      address: formData.address.trim(),
-      state: formData.state,
-      city: formData.city.trim(),
-    };
+  const orderData = {
+    product: 'berberine',
+    packageId: selectedPkgId,
+    customerName: formData.fullName.trim(),
+    customerEmail: formData.email.trim(),
+    customerPhone: formData.phone.trim(),
+    customerWhatsApp: formData.whatsapp.trim(),
+    address: formData.address.trim(),
+    state: formData.state,
+    city: formData.city.trim(),
+  };
 
-    try {
-      const response = await fetch(
-        `${import.meta.env.VITE_API_BASE_URL}/api/orders`, {
+  try {
+    const response = await fetch(
+      `${import.meta.env.VITE_API_BASE_URL}/api/orders`,
+      {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(orderData),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || 'Unable to submit your order.');
       }
+    );
 
-      const selectedPackage = berberine.packages.find(
-        (pkg) => pkg.id === selectedPkgId
-      );
+    const data = await response.json();
 
-      // Move to the dedicated order confirmation page
-      navigate('/success', {
-        state: {
-          order: {
-            orderReference: data.orderReference,
-            customerName: formData.fullName.trim(),
-            customerPhone: formData.phone.trim(),
-            productName: "Nature's Field Berberine 500mg",
-            packageName: selectedPackage?.name || 'Selected package',
-            price: selectedPackage?.price || 0,
-            address: formData.address.trim(),
-            city: formData.city.trim(),
-            state: formData.state,
-          },
-          whatsappUrl: data.whatsappUrl || '',
-        },
-      });
-
-    } catch (error) {
-      console.error('Order submission error:', error);
-
-      setSubmitError(
-        error.message || 'Unable to submit your order. Please try again.'
-      );
-
-      setIsSubmitting(false);
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || 'Unable to submit your order.');
     }
-  };
+
+    const selectedPackage = berberine.packages.find(
+      (pkg) => pkg.id === selectedPkgId
+    );
+
+    // Send order notification through EmailJS
+    await emailjs.send(
+      'service_q6jei58',
+      'template_z0p0t4f',
+      {
+        order_reference: data.orderReference,
+        product_name: "Nature's Field Berberine 500mg",
+        package_name: selectedPackage?.name || 'Selected package',
+        quantity: selectedPackage?.quantity || '',
+        price: selectedPackage?.price || 0,
+        full_name: orderData.customerName,
+        customer_email: orderData.customerEmail,
+        phone: orderData.customerPhone,
+        whatsapp: orderData.customerWhatsApp,
+        address: orderData.address,
+        city: orderData.city,
+        state: orderData.state,
+      },
+      'j4rEUd5nIitCcMjN_'
+    );
+
+    navigate('/success', {
+      state: {
+        order: {
+          orderReference: data.orderReference,
+          customerName: orderData.customerName,
+          customerPhone: orderData.customerPhone,
+          productName: "Nature's Field Berberine 500mg",
+          packageName: selectedPackage?.name || 'Selected package',
+          price: selectedPackage?.price || 0,
+          address: orderData.address,
+          city: orderData.city,
+          state: orderData.state,
+        },
+        whatsappUrl: data.whatsappUrl || '',
+      },
+    });
+
+  } catch (error) {
+    console.error('Order submission error:', error);
+
+    setSubmitError(
+      error.message || 'Unable to submit your order. Please try again.'
+    );
+
+    setIsSubmitting(false);
+  }
+};
 
 
 

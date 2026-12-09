@@ -1,7 +1,5 @@
-const { sendOrderNotification } = require('../services/emailService');
 
 // Available products and their official package prices
-
 const PRODUCTS = {
   berberine: {
     name: "Nature's Field Berberine 500mg",
@@ -23,36 +21,35 @@ const PRODUCTS = {
   },
 };
 
-
 const createOrder = async (req, res) => {
   try {
     const {
-        product,
-        packageId,
-        customerName,
-        customerEmail,
-        customerPhone,
-        customerWhatsApp,
-        address,
-        state,
-        city,
+      product,
+      packageId,
+      customerName,
+      customerEmail,
+      customerPhone,
+      customerWhatsApp,
+      address,
+      state,
+      city,
     } = req.body;
 
     // Validate required fields
     if (
-        !product ||
-        !packageId ||
-        !customerName ||
-        !customerPhone ||
-        !customerWhatsApp ||
-        !address ||
-        !state ||
-        !city
-        ) {
-        return res.status(400).json({
-            success: false,
-            message: 'Please complete all required order details.',
-        });
+      !product ||
+      !packageId ||
+      !customerName ||
+      !customerPhone ||
+      !customerWhatsApp ||
+      !address ||
+      !state ||
+      !city
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please complete all required order details.',
+      });
     }
 
     // Validate product
@@ -79,17 +76,19 @@ const createOrder = async (req, res) => {
     const cleanName = String(customerName).trim();
     const cleanPhone = String(customerPhone).trim();
     const cleanWhatsApp = String(customerWhatsApp).trim();
-    const cleanEmail = customerEmail ? String(customerEmail).trim() : '';
+    const cleanEmail = customerEmail
+      ? String(customerEmail).trim()
+      : '';
 
     if (
-    cleanName.length < 2 ||
-    cleanPhone.length < 7 ||
-    cleanWhatsApp.length < 7
+      cleanName.length < 2 ||
+      cleanPhone.length < 7 ||
+      cleanWhatsApp.length < 7
     ) {
-    return res.status(400).json({
+      return res.status(400).json({
         success: false,
         message: 'Please provide valid customer details.',
-    });
+      });
     }
 
     if (
@@ -128,10 +127,6 @@ const createOrder = async (req, res) => {
       throw new Error('Owner WhatsApp number is not configured.');
     }
 
-    // Send order notification
-    await sendOrderNotification(order);
-
-
     const whatsappMessage = `
 Hello, I just submitted an order.
 
@@ -156,6 +151,7 @@ Delivery Address: ${order.address}, ${order.city}, ${order.state}
       orderReference,
       whatsappUrl,
     });
+
   } catch (error) {
     console.error('Order submission error:', error.message);
 
