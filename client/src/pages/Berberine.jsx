@@ -172,7 +172,8 @@ const handleOrderSubmit = async (e) => {
     // Send order notification through EmailJS
     // Send order notification through EmailJS
     try {
-      await emailjs.send(
+      console.log('Sending email with Service ID:', 'service_aon85mm');
+      const emailResponse = await emailjs.send(
         'service_aon85mm',
         'template_z0p0t4f',
         {
@@ -191,6 +192,8 @@ const handleOrderSubmit = async (e) => {
         },
         'j4rEUd5nIitCcMjN_'
       );
+      console.log('EmailJS response:', emailResponse);
+
     } catch (emailError) {
       console.error('Email notification failed:', emailError);
     }
