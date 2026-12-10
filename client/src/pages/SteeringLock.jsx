@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Check,
@@ -90,6 +90,65 @@ const videoGallery = [
 
 function SteeringLock() {
   const navigate = useNavigate();
+
+
+  useEffect(() => {
+    const pixelId = 'DCDDUKBC77UE19KLV93G';
+
+    // If the pixel is already initialized, record this page visit.
+    if (window.ttq) {
+      window.ttq.page();
+      return;
+    }
+
+    (function (w, d, t) {
+      w.TiktokAnalyticsObject = t;
+
+      const ttq = (w[t] = w[t] || []);
+
+      ttq.methods = [
+        'page', 'track', 'identify', 'instances', 'debug',
+        'on', 'off', 'once', 'ready', 'alias', 'group',
+        'enableCookie', 'disableCookie', 'holdConsent',
+        'revokeConsent', 'grantConsent'
+      ];
+
+      ttq.setAndDefer = function (t, e) {
+        t[e] = function () {
+          t.push([e].concat(Array.prototype.slice.call(arguments)));
+        };
+      };
+
+      for (let i = 0; i < ttq.methods.length; i++) {
+        ttq.setAndDefer(ttq, ttq.methods[i]);
+      }
+
+      ttq.load = function (e, n) {
+        const url = 'https://analytics.tiktok.com/i18n/pixel/events.js';
+        const options = n && n.partner;
+
+        ttq._i = ttq._i || {};
+        ttq._i[e] = [];
+        ttq._i[e]._u = url;
+        ttq._t = ttq._t || {};
+        ttq._t[e] = +new Date();
+        ttq._o = ttq._o || {};
+        ttq._o[e] = n || {};
+
+        const script = d.createElement('script');
+        script.type = 'text/javascript';
+        script.async = true;
+        script.src = url + '?sdkid=' + e + '&lib=' + t;
+
+        const firstScript = d.getElementsByTagName('script')[0];
+        firstScript.parentNode.insertBefore(script, firstScript);
+      };
+
+      ttq.load(pixelId);
+      ttq.page();
+    })(window, document, 'ttq');
+  }, []);
+
 
   const [openFaq, setOpenFaq] = useState(0);
   const [selectedPkgId, setSelectedPkgId] = useState('double');
