@@ -1,3 +1,4 @@
+
 const steeringLock = {
   id: 'steering-lock',
   name: 'STEERING LOCK',
@@ -8,38 +9,68 @@ const steeringLock = {
   description:
     'Add an extra layer of security to your vehicle with a steering wheel lock designed to help deter unauthorized use.',
 
-  image: '/images/steering-lock-main.jpg',
-  image: '/images/steering-lock.jpg',
-  image: '/images/testimonial-1.jpeg',
-  image: '/images/testimonial-2.jpeg',
-  image: '/images/testimonial-3.jpeg',
-  image: '/images/proof-1.avif',
-  image: '/images/proof-2.jfif',
-  image: '/images/proof-3.jfif',
-  image: '/images/proof-4.jfif',
+  image: '/images/steering-lock/steering-lock.jpg',
 
-  startingPrice: 18500,
+  galleryImages: [
+    {
+      title: 'Product View',
+      image: '/images/steering-lock/proof-1.avif',
+    },
+    {
+      title: 'Lock and Keys',
+      image: '/images/steering-lock/proof-2.jfif',
+    },
+    {
+      title: 'Installed in Vehicle',
+      image: '/images/steering-lock/proof-3.jfif',
+    },
+    {
+      title: 'Retail Box and Contents',
+      image: '/images/steering-lock/proof-4.jfif',
+    },
+    {
+      title: 'Additional Product Image 1',
+      image: '/images/steering-lock/extra-1.jpeg',
+    },
+    {
+      title: 'Additional Product Image 2',
+      image: '/images/steering-lock/extra-2.jpeg',
+    },
+    {
+      title: 'Additional Product Image 3',
+      image: '/images/steering-lock/extra-3.jpeg',
+    },
+  ],
+
+  videos: [
+    { title: 'Product Demonstration 1', url: 'https://res.cloudinary.com/dchx8lhox/video/upload/v1796912933/WhatsApp_Video_2026-12-09_at_7.00.34_AM_g3jn1e.mp4' },
+    { title: 'Product Demonstration 2', url: 'https://res.cloudinary.com/dchx8lhox/video/upload/v1796912899/WhatsApp_Video_2026-12-09_at_7.00.32_AM_vo3wde.mp4' },
+    { title: 'Product Demonstration 3', url: 'https://res.cloudinary.com/dchx8lhox/video/upload/v1796912898/WhatsApp_Video_2026-12-09_at_7.00.33_AM_depf24.mp4' },
+    { title: 'Product Demonstration 4', url: 'https://res.cloudinary.com/dchx8lhox/video/upload/v1796912892/WhatsApp_Video_2026-12-09_at_6.59.22_AM_qfclqn.mp4' },
+  ],
+
+  startingPrice: 30000,
 
   packages: [
     {
       id: 'single',
       name: '1 Steering Lock',
       quantity: 1,
-      price: 18500,
+      price: 30000,
       label: '',
     },
     {
       id: 'double',
       name: '2 Steering Locks',
       quantity: 2,
-      price: 29000,
+      price: 56000,
       label: 'RECOMMENDED',
     },
     {
-      id: 'family',
-      name: '4 Steering Locks',
-      quantity: 4,
-      price: 48000,
+      id: 'triple',
+      name: '3 Steering Locks',
+      quantity: 3,
+      price: 84000,
       label: 'BEST VALUE',
     },
   ],

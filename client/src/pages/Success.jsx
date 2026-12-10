@@ -14,7 +14,7 @@ import {
 function Success() {
   const { state } = useLocation();
 
-  const order = state?.order;
+  const order = state?.order || state;
   const whatsappUrl = state?.whatsappUrl;
 
   const [secondsLeft, setSecondsLeft] = useState(180);
@@ -82,7 +82,7 @@ function Success() {
           </p>
 
           <h1 className="text-3xl sm:text-4xl font-black text-[#123D27] mt-3">
-            Thank You, {order.customerName.split(' ')[0]}!
+            Thank You, {(order.customerName || order.fullName || 'Customer').split(' ')[0]}!
           </h1>
 
           <p className="text-gray-600 mt-3 leading-relaxed">

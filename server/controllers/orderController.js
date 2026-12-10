@@ -11,21 +11,22 @@ const PRODUCTS = {
     },
   },
 
-  'steering-lock': {
-    name: 'Steering Lock',
+  'steering-lock': { 
+    name: 'STEERING LOCK',
     packages: {
-      single: { name: '1 Piece', price: 18500, quantity: 1 },
-      double: { name: '2 Pieces', price: 29000, quantity: 2 },
-      family: { name: '4 Pieces', price: 48000, quantity: 4 },
+      single: { name: '1 Steering Lock', price: 30000, quantity: 1 },
+      double: { name: '2 Steering Locks', price: 56000, quantity: 2 },
+      triple: { name: '3 Steering Locks', price: 84000, quantity: 3 },
     },
   },
 
   perfectx: {
   name: 'PerfectX Joint and Bone Therapy Cream',
   packages: {
-    single: { name: '1 Tube', price: 15000, quantity: 1 },
-    double: { name: '2 Tubes', price: 25000, quantity: 2 },
-    family: { name: '3 Tubes', price: 35000, quantity: 3 },
+    single: { name: '1 Pack', price: 16500, quantity: 1 },
+    double: { name: '2 Packs', price: 26000, quantity: 2 },
+    triple: { name: '3 Packs', price: 38000, quantity: 3 },
+    family: { name: '4 Packs', price: 49000, quantity: 4 },
   },
 },
 

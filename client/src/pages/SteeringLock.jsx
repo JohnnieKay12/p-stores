@@ -69,7 +69,24 @@ const videoHighlights = [
 // Replace this with the ID of your actual YouTube video.
 // Example: https://www.youtube.com/watch?v=ABC123XYZ
 // The video ID is: ABC123XYZ
-const YOUTUBE_VIDEO_ID = 'en-rWCH6wD4';
+const videoGallery = [
+  {
+    title: 'Product Demonstration 1',
+    src: '',
+  },
+  {
+    title: 'Product Demonstration 2',
+    src: '',
+  },
+  {
+    title: 'Product Demonstration 3',
+    src: '',
+  },
+  {
+    title: 'Product Demonstration 4',
+    src: '',
+  },
+];
 
 function SteeringLock() {
   const navigate = useNavigate();
@@ -98,9 +115,9 @@ function SteeringLock() {
     steeringLock.packages.find((pkg) => pkg.id === 'double') ||
     steeringLock.packages[1];
 
-  const familyPkg =
-    steeringLock.packages.find((pkg) => pkg.id === 'family') ||
-    steeringLock.packages[2];
+  const triplePkg =
+  steeringLock.packages.find((pkg) => pkg.id === 'triple') ||
+  steeringLock.packages[2];
 
   const handleScrollToOrderForm = () => {
     document.getElementById('order-form')?.scrollIntoView({
@@ -171,11 +188,11 @@ function SteeringLock() {
       // Send order notification through EmailJS
       try {
         await emailjs.send(
-          'service_q6jei58',
+          'service_aon85mm',
           'template_z0p0t4f',
           {
             order_reference: data.orderReference,
-            product_name: "Nature's Field Berberine 500mg",
+            product_name: 'Steering Lock',
             package_name: selectedPackage?.name || 'Selected package',
             quantity: selectedPackage?.quantity || '',
             price: selectedPackage?.price || 0,
@@ -359,30 +376,43 @@ function SteeringLock() {
                 </li>
               ))}
             </ul>
-
-            <p className="text-xs text-stone-500 pt-1">
-              Tip: Replace the placeholder video source inside the player below
-              with your own <code className="text-slate-700">.mp4</code> file or
-              YouTube embed URL.
-            </p>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-3xl overflow-hidden bg-slate-950 border border-slate-800 shadow-2xl">
-              {/* Replace this block with your <video controls src="..." /> or <iframe> when ready */}
-              
-              <div className="rounded-3xl overflow-hidden bg-slate-950 border border-slate-800 shadow-2xl">
-                <div className="aspect-video">
-                  <iframe
-                    className="w-full h-full"
-                    src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}`}
-                    title="Steering Lock Product Demonstration"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
-                </div>
-              </div>
+            <div className="grid sm:grid-cols-2 gap-5">
+              {steeringLock.videos.map((video, index) => (
+                <div
+                  key={video.title}
+                  className="overflow-hidden rounded-2xl bg-slate-950 border border-slate-800 shadow-xl"
+                >
+                  <div className="aspect-video bg-black">
+                    {video.url ? (
+                      <video
+                        src={video.url}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-contain"
+                      >
+                        Your browser does not support video playback.
+                      </video>
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-3">
+                        <Play size={34} className="text-amber-400" />
+                        <p className="text-sm font-semibold">
+                          Video {index + 1} coming soon
+                        </p>
+                      </div>
+                    )}
+                  </div>
 
+                  <div className="p-4">
+                    <p className="text-sm font-bold text-white">
+                      {video.title}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -678,7 +708,7 @@ function SteeringLock() {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
             {[
               {
                 title: 'Product View',
@@ -702,6 +732,24 @@ function SteeringLock() {
                 title: 'Retail Box & Contents',
                 subtitle: 'Ready for delivery & storage',
                 image: '/images/steering-lock/proof-4.jfif',
+                fit: 'contain',
+              },
+              {
+                title: 'Additional Product View 1',
+                subtitle: 'More details of the steering lock',
+                image: '/images/steering-lock/extra-1.jpeg',
+                fit: 'contain',
+              },
+              {
+                title: 'Additional Product View 2',
+                subtitle: 'A closer look at the product',
+                image: '/images/steering-lock/extra-2.jpeg',
+                fit: 'contain',
+              },
+              {
+                title: 'Additional Product View 3',
+                subtitle: 'Another view of the steering lock',
+                image: '/images/steering-lock/extra-3.jpeg',
                 fit: 'contain',
               },
             ].map((item) => (
@@ -843,7 +891,7 @@ function SteeringLock() {
                 btnClass: 'bg-amber-500 text-slate-950 hover:bg-amber-400',
               },
               {
-                pkg: familyPkg,
+                pkg: triplePkg,
                 badge: 'Best Value',
                 featured: false,
                 btnClass: 'bg-white text-slate-950 hover:bg-amber-400',

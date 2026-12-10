@@ -10,35 +10,44 @@ const perfectX = {
   description:
     'Discover PerfectX Joint and Bone Therapy Cream. Explore product information and ordering details.',
 
+  // Main product image
   image: '/images/perfectx/perfectx-cream.jpeg',
 
-  startingPrice: null,
+  // Additional hero image
+  heroImage: '/images/perfectx/perfectx-hero-extra.jpeg',
 
-  startingPrice: 15000,
+  startingPrice: 16500,
 
   packages: [
-    {
-      id: 'single',
-      name: '1 Tube',
-      price: 15000,
-      quantity: 1,
-      label: 'Single Package',
-    },
-    {
-      id: 'double',
-      name: '2 Tubes',
-      price: 25000,
-      quantity: 2,
-      label: 'Most Popular',
-    },
-    {
-      id: 'family',
-      name: '3 Tubes',
-      price: 35000,
-      quantity: 3,
-      label: 'Best Value',
-    },
-  ],
+  {
+    id: 'single',
+    name: '1 Pack',
+    price: 16500,
+    quantity: 1,
+    label: 'Single Package',
+  },
+  {
+    id: 'double',
+    name: '2 Packs',
+    price: 26000,
+    quantity: 2,
+    label: 'Most Popular',
+  },
+  {
+    id: 'triple',
+    name: '3 Packs',
+    price: 38000,
+    quantity: 3,
+    label: 'Best Value',
+  },
+  {
+    id: 'family',
+    name: '4 Packs',
+    price: 49000,
+    quantity: 4,
+    label: 'Family Package',
+  },
+],
 
   features: [
     'Cream formulation',
@@ -68,12 +77,12 @@ const perfectX = {
     {
       question: 'How do I place an order?',
       answer:
-        'Choose your preferred package when available, click Order Now and complete the order form.',
+        'Choose your preferred package, click Order Now and complete the order form.',
     },
     {
       question: 'What are the available packages?',
       answer:
-        'Package options and prices will be displayed once they are confirmed.',
+        '1 Tube: ₦16,500. 2 Tubes: ₦26,000. 3 Tubes: ₦38,000. 4 Tubes: ₦49,000.',
     },
     {
       question: 'How can I get more information?',

@@ -173,7 +173,7 @@ const handleOrderSubmit = async (e) => {
     // Send order notification through EmailJS
     try {
       await emailjs.send(
-        'service_q6jei58',
+        'service_aon85mm',
         'template_z0p0t4f',
         {
           order_reference: data.orderReference,

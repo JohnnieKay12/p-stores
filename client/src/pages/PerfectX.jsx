@@ -22,36 +22,25 @@ import emailjs from '@emailjs/browser';
 
 import perfectX from '../data/perfectX';
 
-const WHATSAPP_PROOFS = [
+
+const WHATSAPP_TESTIMONIALS = [
+  '/images/perfectx/whatsapp-1.jpeg',
+  '/images/perfectx/whatsapp-2.jpeg',
+  '/images/perfectx/whatsapp-3.jpeg',
+  '/images/perfectx/whatsapp-4.jpeg',
+];
+
+// Replace these empty strings with your YouTube video IDs.
+const PERFECTX_VIDEOS = [
   {
-    id: 1,
-    sender: 'Mrs. Funke A. (Ikeja, Lagos)',
-    time: '10:27 AM',
-    replyTime: '10:30 AM',
-    message:
-      'Good morning sir. I just want to thank you for this PerfectX cream! You will not believe that within 10 days of massaging it on my swollen knee, I climbed my staircase yesterday without holding the rail.',
-    reply: 'Amazing news ma! Keep applying morning and night for full recovery 🙌',
-    tag: 'Knee & Staircase Relief',
+    id: 'video-1',
+    title: 'PerfectX Proof',
+    youtubeId: 'TDmQACTM4IM',
   },
   {
-    id: 2,
-    sender: 'Engr. Chukwuma O. (Abuja)',
-    time: '1:14 PM',
-    replyTime: '1:16 PM',
-    message:
-      'God bless whoever formulated PerfectX. After 4 years of lower back stiffness and waist pain from long driving, I slept straight through the night without waking up in pain. Please send 2 more tubs for my father.',
-    reply: 'Thank you for trusting us sir! Dispatching your 2-pack order today.',
-    tag: 'Chronic Waist & Back Pain',
-  },
-  {
-    id: 3,
-    sender: 'Alhaji Musa B. (Kano)',
-    time: '4:42 PM',
-    replyTime: '4:45 PM',
-    message:
-      'My wife could barely fold her fingers in the morning because of arthritis stiffness. Just 2 weeks on the Double Pack and the swelling has gone down completely. Delivery to Kano was super fast too!',
-    reply: 'Alhamdulillah! So glad Madam is feeling much better sir.',
-    tag: 'Joint Swelling & Stiffness',
+    id: 'video-2',
+    title: 'PerfectX Product Demonstration',
+    youtubeId: 'VEkxC9eKwjs',
   },
 ];
 
@@ -73,6 +62,7 @@ const PerfectX = () => {
   const [openFaq, setOpenFaq] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [selectedTestimonial, setSelectedTestimonial] = useState(null);
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -160,7 +150,7 @@ const PerfectX = () => {
 
       try {
         await emailjs.send(
-          'service_q6jei58',
+          'service_aon85mm',
           'template_z0p0t4f',
           emailParams,
           'j4rEUd5nIitCcMjN_'
@@ -169,15 +159,20 @@ const PerfectX = () => {
         console.error('Email notification failed:', emailError);
       }
 
-      navigate('/success', {
-        state: {
-          orderReference: data.orderReference,
-          whatsappUrl: data.whatsappUrl,
-          productName: perfectX.name,
-          packageName: currentPackage.name,
-          price: currentPackage.price,
-        },
-      });
+        navigate('/success', {
+            state: {
+                orderReference: data.orderReference,
+                whatsappUrl: data.whatsappUrl,
+                productName: perfectX.name,
+                packageName: currentPackage.name,
+                price: currentPackage.price,
+                customerName: formData.fullName,
+                customerPhone: formData.phone,
+                address: formData.address,
+                city: formData.city,
+                state: formData.state,
+            },
+        });
     } catch (err) {
       console.error('PerfectX order error:', err);
       setError(
@@ -229,32 +224,26 @@ const PerfectX = () => {
 
           {/* Split Product Spotlight & Social Proof */}
           <div className="mt-10 grid items-center gap-8 rounded-3xl border border-[#CBD5E1] bg-white p-6 shadow-xl sm:p-10 md:grid-cols-2">
-            {/* Left: Product Image Frame */}
-            <div className="relative mx-auto w-full max-w-sm">
-              <div className="absolute -left-3 -top-3 z-10 rounded-xl bg-[#E11D48] px-3.5 py-1.5 text-xs font-black uppercase tracking-wider text-white shadow-md">
-                Best Seller 2026
-              </div>
+            
+            {/* Left: Two Product Images */}
+            <div className="mx-auto w-full max-w-md space-y-5">
 
-              <div className="flex aspect-square items-center justify-center overflow-hidden rounded-2xl border-2 border-[#0D9488]/30 bg-gradient-to-br from-[#F0FDFA] to-[#E0F2FE] p-6">
-                <img
-                  src={perfectX.image}
-                  alt={perfectX.name}
-                  className="h-full max-h-[340px] w-full object-contain drop-shadow-xl transition duration-300 hover:scale-105"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
-                />
-              </div>
+              {/* Main Product Image */}
+              <div className="relative">
+                <div className="absolute -left-2 -top-3 z-10 rounded-xl bg-[#E11D48] px-3 py-2 text-xs font-black uppercase text-white shadow-md">
+                  Best Seller
+                </div>
 
-              <div className="mt-4 flex items-center justify-center gap-1 text-[#F59E0B]">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={18} fill="currentColor" />
-                ))}
-                <span className="ml-2 text-xs font-bold text-[#475569]">
-                  4.9/5 Rating (1,420+ Verified Buyers)
-                </span>
+                <div className="aspect-square overflow-hidden rounded-2xl border-2 border-[#0D9488]/20 bg-[#F0FDFA] shadow-lg">
+                  <img
+                    src="/images/perfectx/perfectx-cream.jpeg"
+                    alt="PerfectX product"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
               </div>
             </div>
+
 
             {/* Right: Proof Banners & Primary CTA */}
             <div className="space-y-4">
@@ -306,84 +295,148 @@ const PerfectX = () => {
         </div>
       </section>
 
-      {/* 3. WHATSAPP SCREENSHOT TESTIMONIALS SECTION (Like Reference Screenshots 3 & 4) */}
-      <section className="bg-[#F1F5F9] px-4 py-16">
-        <div className="mx-auto max-w-6xl">
-          <div className="mx-auto mb-10 max-w-2xl rounded-2xl bg-[#0D9488] px-6 py-4 text-center text-white shadow-lg">
-            <h2 className="text-lg font-black uppercase tracking-wide sm:text-2xl">
-              SEE SOME OF OUR REAL WHATSAPP TESTIMONIALS 👇
+      
+      {/* 3. WHATSAPP TESTIMONIALS & CUSTOMER VIDEOS */}
+      <section className="bg-[#F1F5F9] px-4 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl">
+
+          {/* Section Heading */}
+          <div className="mx-auto mb-12 max-w-3xl text-center">
+            <span className="inline-block rounded-full bg-[#0B192C] px-5 py-2 text-xs font-black uppercase tracking-widest text-[#FBBF24]">
+              Customer Experiences
+            </span>
+
+            <h2 className="mt-5 text-2xl font-black uppercase leading-tight text-[#0B192C] sm:text-3xl md:text-4xl">
+              See What Customers Are Sharing About PerfectX
             </h2>
+
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#475569] sm:text-base">
+              View customer feedback and experiences shared through WhatsApp.
+            </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            {WHATSAPP_PROOFS.map((chat) => (
-              <div
-                key={chat.id}
-                className="flex flex-col overflow-hidden rounded-3xl border-2 border-[#0B192C] bg-[#0B141A] shadow-xl"
+          {/* WhatsApp Screenshot Gallery */}
+          
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+
+            {WHATSAPP_TESTIMONIALS.map((image, index) => (
+              <button
+                type="button"
+                key={image}
+                onClick={() => setSelectedTestimonial(image)}
+                className="group w-full overflow-hidden rounded-2xl border-2 border-white bg-white text-left shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-[#0D9488]"
               >
-                {/* WhatsApp Top Header */}
-                <div className="flex items-center justify-between bg-[#202C33] px-4 py-3 text-white">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0D9488] text-xs font-black">
-                      {chat.sender.slice(0, 2).toUpperCase()}
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold leading-tight">{chat.sender}</p>
-                      <p className="text-[11px] text-[#25D366]">online</p>
-                    </div>
-                  </div>
-                  <span className="rounded-full bg-[#0D9488]/20 px-2.5 py-0.5 text-[10px] font-bold text-[#2DD4BF]">
-                    Verified
-                  </span>
+                <div className="flex min-h-[420px] items-center justify-center overflow-hidden bg-[#E2E8F0] sm:min-h-[480px] lg:min-h-[520px]">
+                  <img
+                    src={image}
+                    alt={`PerfectX WhatsApp customer testimonial ${index + 1}`}
+                    className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.02]"
+                    loading="lazy"
+                  />
                 </div>
 
-                {/* WhatsApp Chat Body */}
-                <div className="flex-1 space-y-3 bg-[#0B141A] p-4 text-xs leading-relaxed">
-                  <div className="inline-block rounded-lg bg-[#182229] px-2.5 py-1 text-[10px] font-semibold text-[#8696A0]">
-                    {chat.tag}
-                  </div>
-
-                  {/* Incoming Customer Bubble */}
-                  <div className="max-w-[90%] rounded-2xl rounded-tl-none bg-[#202C33] p-3.5 text-[#E9EDEF] shadow">
-                    <p>{chat.message}</p>
-                    <p className="mt-1.5 text-right text-[10px] text-[#8696A0]">
-                      {chat.time}
-                    </p>
-                  </div>
-
-                  {/* Outgoing Store Reply */}
-                  <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-none bg-[#005C4B] p-3 text-[#E9EDEF] shadow">
-                    <p>{chat.reply}</p>
-                    <div className="mt-1 flex items-center justify-end gap-1 text-[10px] text-[#8696A0]">
-                      <span>{chat.replyTime}</span>
-                      <CheckCheck size={13} className="text-[#53BDEB]" />
-                    </div>
-                  </div>
+                <div className="border-t border-[#E2E8F0] bg-white p-4 text-center">
+                  <p className="text-sm font-black uppercase tracking-wide text-[#0B192C]">
+                    Customer Testimonial {index + 1}
+                  </p>
+                  <p className="mt-2 text-xs font-medium text-[#64748B]">
+                    Tap to view screenshot clearly
+                  </p>
                 </div>
-              </div>
+              </button>
             ))}
+
           </div>
 
-          {/* Video / Celebrity & Customer Proof Strip */}
-          <div className="mt-12 rounded-3xl border border-[#CBD5E1] bg-white p-6 shadow-lg sm:p-8">
-            <div className="mb-6 text-center">
-              <span className="inline-block rounded-full bg-[#0B192C] px-5 py-2 text-xs font-black uppercase tracking-widest text-[#FBBF24]">
-                HEAR WHAT USERS ARE SAYING ABOUT PERFECTX 👇
-              </span>
-            </div>
+          {selectedTestimonial && (
+            <div
+              className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-3 sm:p-6"
+              onClick={() => setSelectedTestimonial(null)}
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedTestimonial(null)}
+                className="absolute right-4 top-4 z-10 rounded-full bg-white px-4 py-2 text-sm font-black text-[#0B192C]"
+              >
+                CLOSE ✕
+              </button>
 
-            <div className="mx-auto flex aspect-video max-w-3xl flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#0D9488] bg-[#0B192C] p-6 text-center text-white">
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#F59E0B] text-[#0B192C] shadow-lg">
-                <Play size={30} fill="currentColor" />
-              </div>
-              <h3 className="text-lg font-black sm:text-xl">
-                PerfectX Product &amp; Customer Video Demonstration
+              <img
+                src={selectedTestimonial}
+                alt="Enlarged WhatsApp testimonial"
+                className="max-h-[90vh] max-w-full rounded-xl object-contain"
+                onClick={(e) => e.stopPropagation()}
+              />
+            </div>
+          )}
+
+
+          {/* Customer Video Section */}
+          <div className="mt-20">
+
+            <div className="mb-9 text-center">
+              <span className="inline-block rounded-full bg-[#0D9488]/10 px-5 py-2 text-xs font-black uppercase tracking-widest text-[#0F766E]">
+                Watch Customer Videos
+              </span>
+
+              <h3 className="mt-4 text-2xl font-black text-[#0B192C] sm:text-3xl">
+                See and Hear the Experiences
               </h3>
-              <p className="mt-2 max-w-md text-xs text-slate-300 sm:text-sm">
-                Embed your YouTube or MP4 demonstration video here so visitors can watch how fast PerfectX absorbs into stiff joints.
+
+              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#64748B]">
+                Watch customer feedback and learn more about the product.
               </p>
             </div>
+
+            <div className="grid gap-8 md:grid-cols-2">
+
+              {PERFECTX_VIDEOS.map((video) => (
+                <div
+                  key={video.id}
+                  className="overflow-hidden rounded-3xl border border-[#CBD5E1] bg-white p-3 shadow-xl sm:p-5"
+                >
+                  <div className="mb-4 flex items-center gap-3">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B192C] text-[#FBBF24]">
+                      <Play size={22} fill="currentColor" />
+                    </div>
+
+                    <h4 className="font-black text-[#0B192C] sm:text-lg">
+                      {video.title}
+                    </h4>
+                  </div>
+
+                  {video.youtubeId ? (
+                    <div className="aspect-video overflow-hidden rounded-2xl bg-[#0B192C]">
+                      <iframe
+                        className="h-full w-full"
+                        src={`https://www.youtube.com/embed/${video.youtubeId}`}
+                        title={video.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                      />
+                    </div>
+                  ) : (
+                    <div className="flex aspect-video flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#0D9488] bg-[#0B192C] px-5 text-center text-white">
+                      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#F59E0B] text-[#0B192C]">
+                        <Play size={30} fill="currentColor" />
+                      </div>
+
+                      <p className="font-black">
+                        Video Coming Soon
+                      </p>
+
+                      <p className="mt-2 text-xs text-slate-300">
+                        Add your YouTube video ID to display your video here.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              ))}
+
+            </div>
           </div>
+
         </div>
       </section>
 
@@ -419,83 +472,127 @@ const PerfectX = () => {
         </div>
       </section>
 
-      {/* 5. REAL TRANSFORMATION & CASE STUDY SPOTLIGHT (Like Reference Screenshots 6 & 7) */}
-      <section className="bg-[#F8FAFC] px-4 py-16">
-        <div className="mx-auto max-w-5xl space-y-10">
-          {/* Before / After Visual Comparison Card */}
-          <div className="overflow-hidden rounded-3xl border-2 border-[#0B192C] bg-white shadow-xl">
-            <div className="bg-[#0B192C] py-4 text-center">
-              <h2 className="text-2xl font-black uppercase tracking-wider text-white sm:text-3xl">
-                REAL TRANSFORMATION.
-              </h2>
-            </div>
+      
+      {/* 5. PERFECTX PRODUCT SHOWCASE */}
 
-            <div className="grid sm:grid-cols-2">
-              {/* BEFORE */}
-              <div className="border-b border-[#E2E8F0] p-6 sm:border-b-0 sm:border-r">
-                <span className="inline-block rounded bg-[#E11D48] px-4 py-1 text-xs font-black uppercase tracking-widest text-white">
-                  BEFORE PERFECTX
-                </span>
-                <div className="mt-4 flex aspect-[4/3] flex-col items-center justify-center rounded-2xl bg-[#FFF1F2] p-6 text-center border border-[#FECDD3]">
-                  <XCircle size={40} className="mb-3 text-[#E11D48]" />
-                  <p className="font-bold text-[#881337]">
-                    Swollen Knees, Morning Stiffness &amp; Painful Walking
-                  </p>
-                  <p className="mt-2 text-xs text-[#9F1239]">
-                    (Swap this box with your customer &ldquo;Before&rdquo; photo in /public/images/)
-                  </p>
-                </div>
-              </div>
+      <section className="overflow-hidden bg-gradient-to-b from-white to-[#EAF8F6] px-4 py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl">
 
-              {/* AFTER */}
-              <div className="p-6">
-                <span className="inline-block rounded bg-[#0D9488] px-4 py-1 text-xs font-black uppercase tracking-widest text-white">
-                  AFTER 3 WEEKS OF USE
-                </span>
-                <div className="mt-4 flex aspect-[4/3] flex-col items-center justify-center rounded-2xl bg-[#F0FDFA] p-6 text-center border border-[#99F6E4]">
-                  <Check size={40} className="mb-3 text-[#0D9488]" />
-                  <p className="font-bold text-[#115E59]">
-                    Active, Pain-Free Movement &amp; Restful Nights
-                  </p>
-                  <p className="mt-2 text-xs text-[#0F766E]">
-                    (Swap this box with your customer &ldquo;After&rdquo; photo in /public/images/)
-                  </p>
-                </div>
-              </div>
-            </div>
+          {/* Heading */}
+          <div className="mx-auto mb-12 max-w-3xl text-center">
+            <span className="inline-flex items-center rounded-full bg-[#0D9488]/10 px-5 py-2 text-xs font-black uppercase tracking-widest text-[#0F766E]">
+              Get To Know The Product
+            </span>
+
+            <h2 className="mt-5 text-3xl font-black leading-tight text-[#0B192C] sm:text-4xl md:text-5xl">
+              Take A Closer Look At
+              <span className="text-[#0D9488]"> PerfectX</span>
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#475569] sm:text-base">
+              Explore the PerfectX Joint &amp; Bone Therapy Cream and
+              see the product before placing your order.
+            </p>
           </div>
 
-          {/* Featured Customer Banner (Like "Meet Mrs. Ngozi" Banner) */}
-          <div className="grid items-center gap-6 rounded-3xl bg-gradient-to-r from-[#0B192C] via-[#132A4A] to-[#0B192C] p-6 text-white shadow-2xl sm:p-10 md:grid-cols-[120px_1fr_120px]">
-            <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-2xl bg-white/10 p-2 backdrop-blur">
-              <img
-                src={perfectX.image}
-                alt={perfectX.name}
-                className="h-full w-full object-contain"
-              />
+          {/* Product Image Showcase */}
+          <div className="grid items-center gap-8 lg:grid-cols-2">
+
+            {/* Main Product Image */}
+            <div className="relative overflow-hidden rounded-[2rem] border border-[#CBD5E1] bg-white p-3 shadow-2xl sm:p-5">
+              <div className="absolute left-6 top-6 z-10 rounded-full bg-[#0B192C] px-4 py-2 text-xs font-black uppercase tracking-wider text-[#FBBF24] shadow-lg">
+                PerfectX Cream
+              </div>
+
+              <div className="overflow-hidden rounded-2xl bg-[#F1F5F9]">
+                <img
+                  src="/images/perfectx/perfectx-showcase-1.png"
+                  alt="PerfectX Joint and Bone Therapy Cream"
+                  className="h-[350px] w-full object-contain transition duration-500 hover:scale-105 sm:h-[480px]"
+                  loading="lazy"
+                />
+              </div>
+
+              <div className="px-3 py-5 text-center">
+                <h3 className="text-xl font-black text-[#0B192C] sm:text-2xl">
+                  PerfectX Joint &amp; Bone Therapy Cream
+                </h3>
+                <p className="mt-2 text-sm text-[#64748B]">
+                  Product packaging and presentation
+                </p>
+              </div>
             </div>
 
-            <div className="text-center">
-              <h3 className="text-2xl font-black text-[#FBBF24] sm:text-3xl">
-                Meet Elder &amp; Mrs. Adeyemi
-              </h3>
-              <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-100 sm:text-lg">
-                Retired school principals who struggled with severe knee &amp; waist stiffness for 6 years—until consistently applying{' '}
-                <span className="text-[#2DD4BF] underline">PerfectX Therapy Cream</span>{' '}
-                helped them walk comfortably and enjoy daily activities again!
-              </p>
-            </div>
+            {/* Supporting Image and Information */}
+            <div className="space-y-6">
 
-            <div className="mx-auto hidden h-28 w-28 items-center justify-center rounded-2xl bg-white/10 p-2 backdrop-blur md:flex">
-              <img
-                src={perfectX.image}
-                alt={perfectX.name}
-                className="h-full w-full object-contain"
-              />
+              <div className="overflow-hidden rounded-[2rem] border border-[#CBD5E1] bg-white p-3 shadow-xl sm:p-5">
+                <img
+                  src="/images/perfectx/perfectx-showcase-2.png"
+                  alt="Another view of the PerfectX product"
+                  className="h-[260px] w-full rounded-2xl bg-[#F1F5F9] object-contain sm:h-[320px]"
+                  loading="lazy"
+                />
+
+                <div className="px-3 py-4 text-center">
+                  <h3 className="font-black text-[#0B192C]">
+                    See The Product Up Close
+                  </h3>
+                  <p className="mt-1 text-sm text-[#64748B]">
+                    Take a closer look at the product presentation.
+                  </p>
+                </div>
+              </div>
+
+              {/* Product Information */}
+              <div className="rounded-[2rem] bg-[#0B192C] p-7 text-white shadow-xl sm:p-9">
+                <span className="text-xs font-black uppercase tracking-[0.2em] text-[#2DD4BF]">
+                  Product Information
+                </span>
+
+                <h3 className="mt-3 text-2xl font-black sm:text-3xl">
+                  Everything You Need To Know
+                </h3>
+
+                <div className="mt-6 space-y-4">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="mt-0.5 shrink-0 text-[#2DD4BF]" size={21} />
+                    <p className="text-sm leading-relaxed text-slate-200">
+                      Topical cream formulation.
+                    </p>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="mt-0.5 shrink-0 text-[#2DD4BF]" size={21} />
+                    <p className="text-sm leading-relaxed text-slate-200">
+                      Convenient external application.
+                    </p>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="mt-0.5 shrink-0 text-[#2DD4BF]" size={21} />
+                    <p className="text-sm leading-relaxed text-slate-200">
+                      Available in multiple package options.
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={scrollToOrder}
+                  className="mt-8 flex w-full items-center justify-center gap-3 rounded-full bg-[#F59E0B] px-6 py-4 text-sm font-black uppercase tracking-wide text-[#0B192C] shadow-lg transition hover:-translate-y-1 hover:bg-[#FBBF24] sm:text-base"
+                >
+                  Choose Your Package
+                  <ArrowRight size={20} />
+                </button>
+              </div>
+
             </div>
           </div>
         </div>
       </section>
+
+      
 
       {/* 6. DARK AGITATION & URGENCY SECTION (Like Reference Screenshots 8 & 9) */}
       <section className="bg-[#0B192C] px-4 py-16 text-white">
@@ -633,7 +730,7 @@ const PerfectX = () => {
                 </p>
                 </div>
 
-                <div className="grid items-stretch gap-8 md:grid-cols-3">
+                <div className="grid items-stretch gap-6 sm:grid-cols-2 xl:grid-cols-4">
 
                 {perfectX.packages.map((item) => {
                     const isSelected = selectedPackage === item.id;
@@ -678,7 +775,7 @@ const PerfectX = () => {
                             <p className={`mt-3 text-sm ${
                             isSelected ? 'text-slate-300' : 'text-[#64748B]'
                             }`}>
-                            {item.quantity} {item.quantity === 1 ? 'Tube' : 'Tubes'} of PerfectX Cream
+                            {item.quantity} {item.quantity === 1 ? 'Pack' : 'Packs'} of PerfectX Cream
                             </p>
                         </div>
 
@@ -705,7 +802,7 @@ const PerfectX = () => {
                                 className={isSelected ? 'text-[#2DD4BF]' : 'text-[#0D9488]'}
                             />
                             <span className="text-sm font-semibold">
-                                {item.quantity} {item.quantity === 1 ? 'Tube' : 'Tubes'} included
+                                {item.quantity} {item.quantity === 1 ? 'Pack' : 'Packs'} included
                             </span>
                             </div>
 
@@ -752,11 +849,6 @@ const PerfectX = () => {
                 })}
 
                 </div>
-
-                <p className="mt-10 text-center text-xs leading-6 text-[#64748B]">
-                Prices shown are temporary sample prices pending confirmation
-                from the supplier.
-                </p>
 
             </div>
         </section>
