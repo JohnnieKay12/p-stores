@@ -91,63 +91,86 @@ const videoGallery = [
 function SteeringLock() {
   const navigate = useNavigate();
 
+  const trackTikTokEvent = (eventName, eventData = {}) => {
+  if (window.ttq && typeof window.ttq.track === 'function') {
+    window.ttq.track(eventName, eventData);
+  }
+};
 
-  useEffect(() => {
-    const pixelId = 'DCDDUKBC77UE19KLV93G';
 
-    // If the pixel is already initialized, record this page visit.
-    if (window.ttq) {
-      window.ttq.page();
-      return;
+  
+useEffect(() => {
+  const pixelId = 'DCDDUKBC77UE19KLV93G';
+
+  // Pixel already exists
+  if (window.ttq) {
+    window.ttq.page();
+
+    window.ttq.track('ViewContent', {
+      content_id: 'steering-lock',
+      content_type: 'product',
+      content_name: 'Steering Lock',
+      currency: 'NGN',
+    });
+
+    return;
+  }
+
+  (function (w, d, t) {
+    w.TiktokAnalyticsObject = t;
+
+    const ttq = (w[t] = w[t] || []);
+
+    ttq.methods = [
+      'page', 'track', 'identify', 'instances', 'debug',
+      'on', 'off', 'once', 'ready', 'alias', 'group',
+      'enableCookie', 'disableCookie', 'holdConsent',
+      'revokeConsent', 'grantConsent'
+    ];
+
+    ttq.setAndDefer = function (t, e) {
+      t[e] = function () {
+        t.push([e].concat(Array.prototype.slice.call(arguments)));
+      };
+    };
+
+    for (let i = 0; i < ttq.methods.length; i++) {
+      ttq.setAndDefer(ttq, ttq.methods[i]);
     }
 
-    (function (w, d, t) {
-      w.TiktokAnalyticsObject = t;
+    ttq.load = function (e, n) {
+      const url = 'https://analytics.tiktok.com/i18n/pixel/events.js';
 
-      const ttq = (w[t] = w[t] || []);
+      ttq._i = ttq._i || {};
+      ttq._i[e] = [];
+      ttq._i[e]._u = url;
+      ttq._t = ttq._t || {};
+      ttq._t[e] = +new Date();
+      ttq._o = ttq._o || {};
+      ttq._o[e] = n || {};
 
-      ttq.methods = [
-        'page', 'track', 'identify', 'instances', 'debug',
-        'on', 'off', 'once', 'ready', 'alias', 'group',
-        'enableCookie', 'disableCookie', 'holdConsent',
-        'revokeConsent', 'grantConsent'
-      ];
+      const script = d.createElement('script');
+      script.type = 'text/javascript';
+      script.async = true;
+      script.src = url + '?sdkid=' + e + '&lib=' + t;
 
-      ttq.setAndDefer = function (t, e) {
-        t[e] = function () {
-          t.push([e].concat(Array.prototype.slice.call(arguments)));
-        };
-      };
+      const firstScript = d.getElementsByTagName('script')[0];
+      firstScript.parentNode.insertBefore(script, firstScript);
+    };
 
-      for (let i = 0; i < ttq.methods.length; i++) {
-        ttq.setAndDefer(ttq, ttq.methods[i]);
-      }
+    ttq.load(pixelId);
+    ttq.page();
 
-      ttq.load = function (e, n) {
-        const url = 'https://analytics.tiktok.com/i18n/pixel/events.js';
-        const options = n && n.partner;
+    ttq.track('ViewContent', {
+      content_id: 'steering-lock',
+      content_type: 'product',
+      content_name: 'Steering Lock',
+      currency: 'NGN',
+    });
 
-        ttq._i = ttq._i || {};
-        ttq._i[e] = [];
-        ttq._i[e]._u = url;
-        ttq._t = ttq._t || {};
-        ttq._t[e] = +new Date();
-        ttq._o = ttq._o || {};
-        ttq._o[e] = n || {};
+  })(window, document, 'ttq');
+}, []);
 
-        const script = d.createElement('script');
-        script.type = 'text/javascript';
-        script.async = true;
-        script.src = url + '?sdkid=' + e + '&lib=' + t;
-
-        const firstScript = d.getElementsByTagName('script')[0];
-        firstScript.parentNode.insertBefore(script, firstScript);
-      };
-
-      ttq.load(pixelId);
-      ttq.page();
-    })(window, document, 'ttq');
-  }, []);
 
 
   const [openFaq, setOpenFaq] = useState(0);
