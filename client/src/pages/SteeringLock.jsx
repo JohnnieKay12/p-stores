@@ -201,15 +201,44 @@ useEffect(() => {
   steeringLock.packages.find((pkg) => pkg.id === 'triple') ||
   steeringLock.packages[2];
 
+  
   const handleScrollToOrderForm = () => {
+    const selectedPackage = steeringLock.packages.find(
+      (pkg) => pkg.id === selectedPkgId
+    );
+
+    trackTikTokEvent('InitiateCheckout', {
+      content_id: 'steering-lock',
+      content_type: 'product',
+      content_name: 'Steering Lock',
+      currency: 'NGN',
+      value: selectedPackage?.price || 0,
+      quantity: selectedPackage?.quantity || 1,
+    });
+
     document.getElementById('order-form')?.scrollIntoView({
       behavior: 'smooth',
       block: 'start',
     });
   };
 
+
   const handleSelectPackageAndScroll = (pkgId) => {
+    const selectedPackage = steeringLock.packages.find(
+      (pkg) => pkg.id === pkgId
+    );
+
+    trackTikTokEvent('InitiateCheckout', {
+      content_id: 'steering-lock',
+      content_type: 'product',
+      content_name: 'Steering Lock',
+      currency: 'NGN',
+      value: selectedPackage?.price || 0,
+      quantity: selectedPackage?.quantity || 1,
+    });
+
     setSelectedPkgId(pkgId);
+
     document.getElementById('order-form')?.scrollIntoView({
       behavior: 'smooth',
       block: 'start',
@@ -265,6 +294,15 @@ useEffect(() => {
       const selectedPackage = steeringLock.packages.find(
         (pkg) => pkg.id === selectedPkgId
       );
+
+      trackTikTokEvent('SubmitForm', {
+        content_id: 'steering-lock',
+        content_type: 'product',
+        content_name: 'Steering Lock',
+        currency: 'NGN',
+        value: selectedPackage?.price || 0,
+        quantity: selectedPackage?.quantity || 1,
+      });
 
       // Send order notification through EmailJS
       // Send order notification through EmailJS
