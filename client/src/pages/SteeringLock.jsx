@@ -96,13 +96,48 @@ function SteeringLock() {
     window.ttq.track(eventName, eventData);
   }
 };
-
-
   
+
 useEffect(() => {
+  // META PIXEL
+  !(function (f, b, e, v, n, t, s) {
+    if (f.fbq) return;
+
+    n = f.fbq = function () {
+      n.callMethod
+        ? n.callMethod.apply(n, arguments)
+        : n.queue.push(arguments);
+    };
+
+    if (!f._fbq) f._fbq = n;
+
+    n.push = n;
+    n.loaded = true;
+    n.version = '2.0';
+    n.queue = [];
+
+    t = b.createElement(e);
+    t.async = true;
+    t.src = v;
+
+    s = b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t, s);
+  })(
+    window,
+    document,
+    'script',
+    'https://connect.facebook.net/en_US/fbevents.js'
+  );
+
+  if (!window.__steeringLockMetaInitialized) {
+    window.fbq('init', '1196196259654381');
+    window.__steeringLockMetaInitialized = true;
+    window.fbq('track', 'PageView');
+  }
+
+  // TIKTOK PIXEL
   const pixelId = 'DCDDUKBC77UE19KLV93G';
 
-  // Pixel already exists
   if (window.ttq) {
     window.ttq.page();
 
@@ -170,6 +205,7 @@ useEffect(() => {
 
   })(window, document, 'ttq');
 }, []);
+
 
 
 
@@ -304,7 +340,6 @@ useEffect(() => {
         quantity: selectedPackage?.quantity || 1,
       });
 
-      // Send order notification through EmailJS
       // Send order notification through EmailJS
       try {
         await emailjs.send(
